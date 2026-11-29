@@ -114,7 +114,8 @@ class ClassSheet
 
     addPoint(stat)
     {
-        if (this.stats[stat] >= 20 || this.currentPoints === 0)return;
+        const fromChar = charData['abilityBonus'][stat]??0
+        if (this.stats[stat]+fromChar >= 20 || this.currentPoints === 0)return;
 
         this.stats[stat]++;
         this.currentPoints--;
@@ -149,7 +150,8 @@ class ClassSheet
     updateStat(stat)
     {
         let container = document.getElementById(`stat-${stat}`);
-        container.innerHTML = this.stats[stat];
+        const fromChar = charData['abilityBonus'][stat]??0
+        container.innerHTML = this.stats[stat]+fromChar;
     }
 
     updateModifire(stat)
@@ -168,7 +170,8 @@ class ClassSheet
 
     getModifire(stat)
     {
-        return Math.floor((this.stats[stat]-10)/2);
+        const fromChar = charData['abilityBonus'][stat]??0
+        return Math.floor((this.stats[stat]+fromChar-10)/2);
     }
 
     updateSkills()
@@ -183,7 +186,6 @@ class ClassSheet
                 if(this.skillExpertise[skill])num+=this.proficiency;
                 this.skills[stat][skill]=num;
                 cont.innerHTML = num;
-                // console.log(val);
             }
         }
     }
@@ -332,8 +334,9 @@ class ClassSheet
         // console.log("worked");
         let placeHolder = document.getElementById('stat-cont');
         let content = "";
-        for(const [stat, val] of Object.entries(this.stats))
+        for(let [stat, val] of Object.entries(this.stats))
         {
+            if(charData['abilityBonus'][stat])val+=charData['abilityBonus'][stat];
             content+=`<button onclick='currClass.addPoint("${stat}")'>+</button>${stat}:<div id='stat-${stat}' style='display:inline;'>${val}</div><button onclick="currClass.decPoint('${stat}')">-</button><br><br>`
         }
         placeHolder.innerHTML = content;

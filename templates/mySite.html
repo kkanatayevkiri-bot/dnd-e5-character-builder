@@ -18,19 +18,14 @@
     </style>
 </head>
 <body>
+    <!--Race-->
+    <div id="cont-race"></div>
     <!-- header -->
     <label for="class">Class:</label>
     <input list="classes" id="class" placeholder="Paladin" onchange="changeClass(this.value)">
     <datalist id="classes">
         <option>paladin</option>
         <option>fighter</option>
-    </datalist>
-
-    <label for="race">Race:</label>
-    <input list="races" id="race" placeholder="human">
-    <datalist id="races">
-        <option>human</option>
-        <option>drow</option>
     </datalist>
 
     <label for="alignment">Alignment:</label>
@@ -152,6 +147,15 @@
             <input type="checkbox" name="expertise" id="exp-Persuasion" value="Persuasion" onchange="currClass.expertiseCap(this.value)">
         </div>
     </div>
+    <script>
+        const charRowData = {{data | tojson}};
+        const charData = JSON.parse(charRowData);
+        for(const [k, v] of Object.entries(charData)){
+            document.getElementById("cont-race").innerHTML += `${k}: ${v}<br>`;
+        }
+        // document.getElementById("cont-race").innerHTML = charData;
+        // console.log(charData['abilityBonus']['strength']);
+    </script>
     <script src="static/classes.js"></script>
 </body>
 </html>
