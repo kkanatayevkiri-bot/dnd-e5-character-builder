@@ -1,39 +1,106 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-0">
   <title>Classes</title>
 </head>
 <body>
   <h1>HUMAN</h1>
   <h3>Race Features:</h3>
-  <p><b>Ability Score Increase</b>. Your <b>Dexterity</b> score increases by 2.</p>
-  <p><b>Speed</b>. Your base walking speed is 30 feet.</p>
-  <p><b>Darkvision.</b>You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light.</p>
-  <p><b>Fey Ancestry</b>. You have advantage on saving throws against being charmed, and magic can't put you to sleep.</p>
-  <p><b>Trance.</b>Elves do not sleep. Instead they meditate deeply, remaining semi-conscious, for 4 hours a day.</p>
-  <p><b>Keen Senses</b>. You have proficiency in the Perception skill.</p>
-  <p><b>Languages</b>. You can speak, read, and write Common and Elven.</p>
-  <!-- <input type="hidden" id="race-data" name="race-data" placeholder="BS">
-  <button id="sub-btns">SHOW BUTTON</button> -->
+  <p>Two different <b>ability scores</b> of your choice increase by 1.</p>
+  <p>You gain <b>proficiency</b> in one skill of your choice.</p>
+  <p>You gain one <b>feat</b> of your choice.</p>
 
   <form id="char-form" action="/class" method="post">
+    <h4>Choose two different ability bonuses</h4>
+    <label for="Strength">Strength</label><input id="Strength" name="stat" type="checkbox" value="strength" onchange="capchoses(this.value)"><br>
+    <label for="Dexterity">Dexterity</label><input id="Dexterity" name="stat" type="checkbox" value="dexterity" onchange="capchoses(this.value)"><br>
+    <label for="Constitutionth">Constitution</label><input id="Constitution" name="stat" type="checkbox" value="constitution" onchange="capchoses(this.value)"><br>
+    <label for="Intelligence">Intelligence</label><input id="Intelligence" name="stat" type="checkbox" value="intelligence" onchange="capchoses(this.value)"><br>
+    <label for="Wisdom">Wisdom</label><input id="Wisdom" type="checkbox" name="stat" value="wisdom" onchange="capchoses(this.value)"><br>
+    <label for="Charisma">Charisma</label><input id="Charisma" type="checkbox" name="stat" value="charisma" onchange="capchoses(this.value)"><br>
+    <label for="feat">Feat:</label>
+    <input type="text" id="feat" list="feats" placeholder="pick a feat" onchange="humanData['feat']=this.value">
+    <datalist id="feats">
+      <option>Tavern Brawler</option>
+      <option>Alert</option>
+    </datalist>
+    <br>
+    <label for="alignment">Alignment:</label>
+    <input list="alignments" id="alignment" placeholder="Lawful good" onchange="humanData['alignment']=this.value">
+    <datalist id="alignments">
+        <option>Lawful good</option>
+        <option>Neutral good</option>
+        <option>Chaotic good</option>
+        <option>Lawful neutral</option>
+        <option>Neutral</option>
+        <option>Chaotic neutral</option>
+        <option>Lawful evil</option>
+        <option>Chaotic evil</option>
+    </datalist>
+    <br>
+    <!--data cont-->
     <input type="hidden" id="char-data" name="char-cont">
+    <br><br>
     <button type="submit">Proceed</button>
   </form>
 
   <script>
-    const elfData={
-      'features':['Darkvision','Fey Ancestry','Trance','Keen Senses'],
-      'Languages':['common','Elven'],
-      'abilityBonus':{'dexterity':2,'strength':2},
+    const humanData={
+      'race':'Human',
+      'alignment':'',
+      'features':[],
+      'Languages':['common'],
+      'abilityBonus':{
+            'strength': 0,
+            'dexterity': 0,
+            'constitution': 0,
+            'intelligence': 0,
+            'wisdom': 0,
+            'charisma': 0
+          },
+      'feat':"",
+      'profBonus':1,
       'speed':30
     }
 
+    //choice stat logic:
+    function abilityChose(stat)
+    {
+      if(humanData['abilityBonus'][stat]==0)humanData['abilityBonus'][stat]=1;
+      else humanData['abilityBonus'][stat]=0;
+      console.log(humanData['abilityBonus']);
+    }
+
+    function disableChoses()
+    {
+      const stats = document.querySelectorAll('input[name="stat"]');
+      stats.forEach((stat)=>{
+        if(!stat.checked)stat.disabled=true;
+      })
+    }
+
+    function enableChoses()
+    {
+      const stats = document.querySelectorAll('input[name="stat"]');
+      stats.forEach((stat)=>{
+        stat.disabled = false;
+      })
+    }
+
+    function capchoses(stat)
+    {
+      const num = document.querySelectorAll('input[name="stat"]:checked').length;
+      abilityChose(stat)
+      if(num==2)disableChoses();
+      else enableChoses();
+    }
+
+    //packing the data to flask
     const form = document.getElementById("char-form");
     const data_cont = document.getElementById("char-data");
     form.addEventListener("submit",()=>{
-      data_cont.value = JSON.stringify(elfData);
+      data_cont.value = JSON.stringify(humanData);
     })
   </script>
 </body>

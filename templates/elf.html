@@ -18,6 +18,19 @@
   <button id="sub-btns">SHOW BUTTON</button> -->
 
   <form id="char-form" action="/class" method="post">
+    <label for="alignment">Alignment:</label>
+    <input list="alignments" id="alignment" placeholder="Lawful good" onchange="elfData['alignment']=this.value">
+    <datalist id="alignments">
+        <option>Lawful good</option>
+        <option>Neutral good</option>
+        <option>Chaotic good</option>
+        <option>Lawful neutral</option>
+        <option>Neutral</option>
+        <option>Chaotic neutral</option>
+        <option>Lawful evil</option>
+        <option>Chaotic evil</option>
+    </datalist>
+    <br>
     <input type="hidden" id="char-data" name="char-cont">
     <button type="submit">Proceed</button>
     <button type="button" id="go-back">Go Back</button>
@@ -25,9 +38,13 @@
 
   <script>
     const elfData={
+      'race':'Elf',
+      'alignment':'',
       'features':['Darkvision','Fey Ancestry','Trance','Keen Senses'],
       'Languages':['common','Elven'],
       'abilityBonus':{'dexterity':2},
+      'profBonus':0,
+      'feat':"",
       'speed':30
     }
 
