@@ -3,6 +3,7 @@ class ClassSheet
     constructor(
         subclass,
         spells,
+        stats,
         cantrips,
         hitDice,
         HitPoints,
@@ -57,14 +58,14 @@ class ClassSheet
         this.expertiseNum = expertiseNum; //int
 
         //stats
-        this.stats = {
+        this.stats = stats===null? {
             'strength': 8,
             'dexterity': 8,
             'constitution': 8,
             'intelligence': 8,
             'wisdom': 8,
             'charisma': 8
-        };
+        }:stats;
         this.skills = {
             "strength":{"Athletics":-1},
             "dexterity":{
@@ -229,8 +230,9 @@ class ClassSheet
     countProficincyPoints()
     {
         let num = document.querySelectorAll('input[name="proficiency"]:checked').length;
+        // num += +charData['profBonus'];
         let pline = document.getElementById('Ppoints');
-        pline.innerHTML = this.proficiency-num;
+        pline.innerHTML = this.proficiency+charData['profBonus']-num;
     }
 
     turnOnPossibleExpertise(skill)
@@ -252,7 +254,7 @@ class ClassSheet
         let num = document.querySelectorAll('input[name="proficiency"]:checked').length;
         this.countProficincyPoints();
         this.updateCharacter();
-        if (num == this.proficiencyNum)
+        if (num == this.proficiencyNum+charData['profBonus'])
         {
             this.disableUnhceckedSKills();
         }
@@ -336,7 +338,8 @@ class ClassSheet
         let content = "";
         for(let [stat, val] of Object.entries(this.stats))
         {
-            if(charData['abilityBonus'][stat])val+=charData['abilityBonus'][stat];
+            // if(charData['abilityBonus'][stat])val+=charData['abilityBonus'][stat];
+            val+= charData['abilityBonus'][stat]??0;
             content+=`<button onclick='currClass.addPoint("${stat}")'>+</button>${stat}:<div id='stat-${stat}' style='display:inline;'>${val}</div><button onclick="currClass.decPoint('${stat}')">-</button><br><br>`
         }
         placeHolder.innerHTML = content;
@@ -436,7 +439,7 @@ class ClassSheet
         this.HitPoints = this.calcHitPoints();
     }
 
-    //when switching/loading a class
+    //when switching a class
     loadCharacter()
     {
         this.updateCharacter();
@@ -453,6 +456,7 @@ class Paldain extends ClassSheet
     constructor()
     {
         super(
+        null,
         null,
         null,
         null,
@@ -491,6 +495,7 @@ class Fighter extends ClassSheet
     constructor()
     {
         super(
+        null,
         null,
         null,
         null,

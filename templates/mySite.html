@@ -27,20 +27,6 @@
         <option>paladin</option>
         <option>fighter</option>
     </datalist>
-
-    <label for="alignment">Alignment:</label>
-    <input list="alignments" id="alignment" placeholder="Lawful good">
-    <datalist id="alignments">
-        <option>Lawful good</option>
-        <option>Neutral good</option>
-        <option>Chaotic good</option>
-        <option>Lawful neutral</option>
-        <option>Neutral</option>
-        <option>Chaotic neutral</option>
-        <option>Lawful evil</option>
-        <option>Chaotic evil</option>
-    </datalist>
-    <br>
     <div id="hitPoinst-cont"></div>
     <br>
     <!-- stats -->
@@ -67,7 +53,7 @@
         Avaliable expertise points: <div style="display: inline;" id="Epoints"></div>
     <br>
     <br>
-         <div class="continer">
+    <div class="continer">
         <div class="item"> <!--gride 1-->
             (<div id="Athletics-num"></div>)<br>
             (<div id="Acrobatics-num"></div>)<br>
@@ -153,8 +139,6 @@
         for(const [k, v] of Object.entries(charData)){
             document.getElementById("cont-race").innerHTML += `${k}: ${v}<br>`;
         }
-        // document.getElementById("cont-race").innerHTML = charData;
-        // console.log(charData['abilityBonus']['strength']);
     </script>
     <script src="static/classes.js"></script>
 </body>
