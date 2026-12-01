@@ -27,12 +27,30 @@ FULL_PATH = full_path=os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__)
 
+
 #Templates!
 @app.route('/')
 def home():
-    return render_template('mySite.html')
+    return render_template('race.html')
 
-#Logic:
+races = {"elf","human"}
+@app.route("/fetch-race", methods=['POST'])
+def fetch_race():
+    data = request.form.get("race").strip().lower()
+    if data is None or data not in races:
+        data = "human"
+    return render_template(f"{data}.html")
+
+@app.route("/class", methods=['POST'])
+def route_class():
+    data = request.form.get("char-cont")
+    return render_template('mySite.html', data = data)
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)
+
+#SQL
 def giveDB():
     full_path = os.path.dirname(os.path.abspath(__file__))
     conn = sqlite3.connect(os.path.join(full_path,'mydb.db'))
@@ -53,6 +71,3 @@ def initDB()->None: #change in the feture need MASSIVE changes!
 
 #Power up the function .db
 initDB()
-
-if __name__ == "__main__":
-    app.run(debug=True, port=5000)

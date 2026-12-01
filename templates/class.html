@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Classes</title>
+</head>
+<body>
+
+  <div id="stat-strength"></div><br>
+  <div id="stat-dexterity"></div><br>
+  <div id="stat-constitution"></div><br>
+  <div id="stat-wisdom"></div><br>
+  <div id="stat-intelligance"></div><br>
+  <div id="stat-charisma"></div>
+  
+  <script>
+    const rawData = {{data | tojson}};
+    const charData = JSON.parse(rawData);
+    // console.log(charData);
+    const stats = {
+      strength:8,
+      dexterity:8,
+      constitution:8,
+      wisdom:8,
+      intelligance:8,
+      charisma:8
+    };
+
+    const charStats = charData.abilityBonus;
+    for(let [stat, val] of Object.entries(stats))
+    {
+      let cont = document.getElementById(`stat-${stat}`);
+      if(charStats[stat])val+=charStats[stat];
+      cont.innerHTML = val;
+    }
+
+  </script>
+</body>
+</html>
